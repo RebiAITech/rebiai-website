@@ -24,8 +24,10 @@
   <url><loc>https://www.rebiai.tech/insights/data-as-competitive-advantage/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 
   <!-- Legal -->
-  <url><loc>https://www.rebiai.tech/security/</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://www.rebiai.tech/privacy-policy/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://www.rebiai.tech/terms-of-service/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.rebiai.tech/platform-data-notice/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://www.rebiai.tech/cookie-policy/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.rebiai.tech/security/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.rebiai.tech/grievance-officer/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

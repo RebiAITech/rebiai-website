@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/assets/favicon.png?v=4">
 <link rel="canonical" href="https://www.rebiai.tech/cookie-policy/">
-<meta name="description" content="ReBi AI cookie policy — how and why we use cookies and similar technologies on our website.">
+<meta name="description" content="The ReBi AI website sets no cookies. What this means, and which services receive data.">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dmsans-variable.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/syne-variable.woff2">
 <style>
@@ -17,18 +17,39 @@
 @font-face{font-family:'DM Sans';font-style:italic;font-weight:300;font-display:swap;src:url('/assets/fonts/dmsans-italic.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 
 :root {
-  --bg: #09090b; --bg2: #111114; --bg3: #18181c; --surface: #1e1e24;
-  --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
-  --text: #f4f4f5; --text2: #a1a1aa; --text3: #71717a;
-  --accent: #6ee7b7; --accent-dim: rgba(110,231,183,0.12);
-  --font-display: 'Syne', sans-serif; --font-body: 'DM Sans', sans-serif;
-  --r: 8px; --r2: 14px; --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+  --bg: #09090b;
+  --bg2: #111114;
+  --bg3: #18181c;
+  --surface: #1e1e24;
+  --surface2: #26262e;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f4f4f5;
+  --text2: #a1a1aa;
+  --text3: #71717a;
+  --accent: #6ee7b7;
+  --accent2: #34d399;
+  --accent-dim: rgba(110,231,183,0.12);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --r: 8px;
+  --r2: 14px;
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
 }
 [data-theme="light"] {
-  --bg: #fafafa; --bg2: #f4f4f5; --bg3: #e4e4e7; --surface: #ffffff;
-  --border: rgba(0,0,0,0.07); --border2: rgba(0,0,0,0.12);
-  --text: #09090b; --text2: #52525b; --text3: #a1a1aa;
-  --accent: #059669; --accent-dim: rgba(5,150,105,0.08);
+  --bg: #fafafa;
+  --bg2: #f4f4f5;
+  --bg3: #e4e4e7;
+  --surface: #ffffff;
+  --surface2: #f4f4f5;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.12);
+  --text: #09090b;
+  --text2: #52525b;
+  --text3: #a1a1aa;
+  --accent: #059669;
+  --accent2: #047857;
+  --accent-dim: rgba(5,150,105,0.08);
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -36,19 +57,23 @@ body { font-family: var(--font-body); background: var(--bg); color: var(--text);
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* NAV */
 nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 64px; background: rgba(9,9,11,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); transition: background var(--transition); }
 [data-theme="light"] nav { background: rgba(250,250,250,0.85); }
 .nav-logo { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; }
 .nav-logo-img { height: 34px; width: auto; display: block; }
 .nav-logo-mark { width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #09090b; }
 .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
-.nav-links a { color: var(--text2); text-decoration: none; font-size: 14px; padding: 6px 12px; border-radius: var(--r); transition: color var(--transition), background var(--transition); }
+.nav-links a { color: var(--text2); text-decoration: none; font-size: 14px; font-weight: 400; padding: 6px 12px; border-radius: var(--r); transition: color var(--transition), background var(--transition); }
 .nav-links a:hover { color: var(--text); background: var(--surface); }
 .nav-right { display: flex; align-items: center; gap: 12px; }
 .btn-theme { background: var(--surface); border: 1px solid var(--border2); color: var(--text2); cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all var(--transition); }
 .btn-theme:hover { color: var(--text); border-color: var(--accent); }
 .btn-nav { background: var(--accent); color: #09090b; border: none; padding: 8px 18px; border-radius: var(--r); font-family: var(--font-body); font-size: 14px; font-weight: 500; cursor: pointer; transition: all var(--transition); text-decoration: none; }
 .btn-nav:hover { opacity: 0.88; }
+
+/* LEGAL CONTENT */
 .legal-page { max-width: 760px; margin: 0 auto; padding: 120px 40px 80px; }
 .legal-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
 .legal-title { font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); font-weight: 800; letter-spacing: -0.04em; color: var(--text); line-height: 1.1; }
@@ -62,10 +87,8 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; a
 .legal-body a { color: var(--accent); text-decoration: none; }
 .legal-body a:hover { text-decoration: underline; }
 .legal-body strong { color: var(--text); font-weight: 600; }
-.cookie-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 14px; }
-.cookie-table th { text-align: left; padding: 10px 14px; background: var(--surface); color: var(--text2); font-weight: 600; border-bottom: 1px solid var(--border2); }
-.cookie-table td { padding: 10px 14px; color: var(--text2); border-bottom: 1px solid var(--border); vertical-align: top; }
-.cookie-table tr:last-child td { border-bottom: none; }
+
+/* FOOTER */
 footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60px 40px 32px; }
 .footer-inner { max-width: 1200px; margin: 0 auto; }
 .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
@@ -79,6 +102,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60
 .social-links { display: flex; gap: 12px; }
 .social-link { width: 34px; height: 34px; border: 1px solid var(--border); border-radius: var(--r); display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--text3); text-decoration: none; transition: all var(--transition); }
 .social-link:hover { color: var(--text); border-color: var(--border2); }
+
 .btn-hamburger { display: none; background: var(--surface); border: 1px solid var(--border2); color: var(--text); width: 36px; height: 36px; border-radius: var(--r); align-items: center; justify-content: center; cursor: pointer; font-size: 18px; flex-shrink: 0; transition: all var(--transition); }
 .btn-hamburger:hover { border-color: var(--accent); }
 .mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; background: var(--bg2); border-bottom: 1px solid var(--border2); z-index: 99; padding: 16px 20px 24px; flex-direction: column; gap: 4px; }
@@ -95,7 +119,6 @@ footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60
   .legal-page { padding: 100px 20px 60px; }
   .footer-top { grid-template-columns: 1fr 1fr; }
   .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
-  .cookie-table { display: block; overflow-x: auto; }
 }
 @media (max-width: 600px) {
   .legal-page { padding: 88px 16px 48px; }
@@ -103,6 +126,11 @@ footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60
 }
 </style>
 <style>.nav-logo-img.logo-dark{display:none}.nav-logo-img.logo-light{display:block}[data-theme="dark"] .nav-logo-img.logo-light{display:none}[data-theme="dark"] .nav-logo-img.logo-dark{display:block}</style>
+<style id="legal-extra">
+.legal-body table { display: block; overflow-x: auto; border-collapse: collapse; margin: 8px 0 24px; }
+.legal-body th, .legal-body td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--border2); font-size: 14px; line-height: 1.6; color: var(--text2); min-width: 130px; }
+.legal-body th { color: var(--text); font-weight: 600; }
+</style>
 </head>
 <body>
 
@@ -142,73 +170,23 @@ footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60
 <div class="legal-page">
   <div class="legal-eyebrow">Legal</div>
   <h1 class="legal-title">Cookie Policy</h1>
-  <p class="legal-meta">Last updated: June 2025</p>
+  <p class="legal-meta">Last updated: 1 January 2027</p>
   <div class="legal-divider"></div>
-
   <div class="legal-body">
-    <p>This Cookie Policy explains how ReBi AI uses cookies and similar tracking technologies when you visit <strong>www.rebiai.tech</strong>. It should be read alongside our <a href="/privacy-policy">Privacy Policy</a>.</p>
-
-    <h2>1. What Are Cookies?</h2>
-    <p>Cookies are small text files placed on your device by a website. They are widely used to make websites work, improve efficiency, and provide information to the website owner. Similar technologies include local storage, session storage, and pixel tags — this policy covers all of them.</p>
-
-    <h2>2. Cookies We Use</h2>
-
-    <h3>Essential Cookies</h3>
-    <p>These cookies are strictly necessary for the website to function. They cannot be switched off. They include cookies that remember your theme preference (dark/light mode) during a session.</p>
-    <table class="cookie-table">
-      <thead>
-        <tr><th>Name</th><th>Purpose</th><th>Duration</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>theme_pref</td><td>Stores your chosen colour theme (dark or light)</td><td>Session</td></tr>
-      </tbody>
-    </table>
-
-    <h3>Analytics Cookies</h3>
-    <p>We may use analytics cookies to understand how visitors interact with our website — which pages are most visited, how long visitors stay, and where they come from. This helps us improve the site experience. Analytics data is aggregated and does not identify you personally.</p>
-    <table class="cookie-table">
-      <thead>
-        <tr><th>Provider</th><th>Purpose</th><th>Duration</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Google Analytics (if enabled)</td><td>Page views, session data, traffic sources</td><td>Up to 2 years</td></tr>
-      </tbody>
-    </table>
-    <p>We only activate analytics cookies where permitted by applicable law (including ePrivacy rules in the EU/UK).</p>
-
-    <h3>Preference Cookies</h3>
-    <p>Preference cookies remember choices you make so we can provide a more personalised experience. At present, the only preference we store is your theme selection.</p>
-
-    <h3>Marketing Cookies</h3>
-    <p>We do not currently use any marketing or advertising cookies on this website. If this changes, this policy will be updated and appropriate consent mechanisms put in place.</p>
-
-    <h2>3. Third-Party Cookies</h2>
-    <p>Some pages may load content from third-party services (such as embedded video players or LinkedIn widgets). These services may set their own cookies. We do not control third-party cookies and recommend reviewing the privacy policies of those services directly.</p>
-
-    <h2>4. How to Control Cookies</h2>
-    <p>You can control and delete cookies through your browser settings. Most browsers allow you to:</p>
-    <ul>
-      <li>View cookies stored on your device</li>
-      <li>Delete cookies individually or all at once</li>
-      <li>Block third-party cookies</li>
-      <li>Block all cookies (note: this may break certain website functionality)</li>
-    </ul>
-    <p>Browser-specific guidance:</p>
-    <ul>
-      <li><strong>Chrome</strong>: Settings → Privacy and Security → Cookies and other site data</li>
-      <li><strong>Safari</strong>: Preferences → Privacy</li>
-      <li><strong>Firefox</strong>: Options → Privacy & Security</li>
-      <li><strong>Edge</strong>: Settings → Cookies and site permissions</li>
-    </ul>
-    <p>You can also opt out of Google Analytics across all websites by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.</p>
-
-    <h2>5. Changes to This Policy</h2>
-    <p>We may update this Cookie Policy from time to time. The "Last updated" date at the top reflects the most recent revision. Continued use of the site constitutes acceptance of any changes.</p>
-
-    <h2>6. Contact</h2>
-    <p>For questions about our use of cookies, please contact:</p>
-    <p><strong>ReBi AI</strong><br>
-    Email: <a href="mailto:business@rebiai.tech">business@rebiai.tech</a></p>
+<p>This policy covers www.rebiai.tech (the "Site"), which is run by REBI AI PRIVATE LIMITED. Read it with our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+<h2>1. Cookies and browser storage</h2>
+<p>The Site sets no cookies and stores nothing in your browser. It has no analytics, advertising or tracking tools. The light or dark theme you choose is not saved. It resets when you open another page.</p>
+<p>Because of this, we do not show a cookie banner. If we add cookies or analytics, we will update this policy first and ask for your consent where the law requires it.</p>
+<h2>2. Services that receive data</h2>
+<ul>
+<li><strong>GitHub</strong> hosts the Site and receives your IP address and browser details in order to deliver the pages and keep them secure.</li>
+<li><strong>Google</strong> receives what you enter in the contact form when you send it.</li>
+<li><strong>LinkedIn, X, YouTube and GitHub</strong> receive data about you only if you open our links to them. Nothing from LinkedIn, X or YouTube is loaded on our pages.</li>
+</ul>
+<h2>3. AstroLifeGPS</h2>
+<p>The AstroLifeGPS website and apps have their own <a href="https://www.astrolifegps.com/cookie-policy/">Cookie and SDK Policy</a>.</p>
+<h2>4. Contact</h2>
+<p>REBI AI PRIVATE LIMITED, 4738 Upper Ground Floor, IP Extension Sector-49, Faridabad NIT, Faridabad, Haryana 121001, India. Email: <a href="mailto:business@rebiai.tech">business@rebiai.tech</a>.</p>
   </div>
 </div>
 
@@ -254,15 +232,17 @@ footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60
       <div>
         <div class="footer-col-title">Legal</div>
         <ul class="footer-links">
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/terms-of-service">Terms of Service</a></li>
-          <li><a href="/cookie-policy">Cookie Policy</a></li>
-          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/platform-data-notice/">Platform Data Notice</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/grievance-officer/">Grievance Officer</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-copy">© 2026 ReBi AI. All rights reserved.</div>
+      <div class="footer-copy">© 2026 REBI AI PRIVATE LIMITED. All rights reserved.</div>
       <div class="social-links">
         <a href="#" class="social-link">in</a>
         <a href="#" class="social-link">𝕏</a>
