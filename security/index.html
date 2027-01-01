@@ -3,34 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Security — ReBi AI</title>
+<title>Security — ReBi AI™</title>
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/assets/favicon.png?v=4">
 <link rel="canonical" href="https://www.rebiai.tech/security/">
-<meta name="description" content="ReBi AI security overview — our enterprise security controls, data protection, governance, and compliance practices.">
+<meta name="description" content="How the ReBi AI™ platform is protected, and how to report a security problem.">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dmsans-variable.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/syne-variable.woff2">
 <style>
 /* ---- SELF-HOSTED FONTS (latin subset, variable) ---- */
-@font-face{font-family:'Syne';font-style:normal;font-weight:400 800;font-display:swap;src:url('/assets/fonts/syne-variable.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:400 800;font-display:swap;src:url('/assets/fonts/syne-variable.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:300 500;font-display:swap;src:url('/assets/fonts/dmsans-variable.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 @font-face{font-family:'DM Sans';font-style:italic;font-weight:300;font-display:swap;src:url('/assets/fonts/dmsans-italic.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 
 :root {
-  --bg: #09090b; --bg2: #111114; --bg3: #18181c; --surface: #1e1e24;
-  --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
-  --text: #f4f4f5; --text2: #a1a1aa; --text3: #71717a;
-  --accent: #6ee7b7; --accent-dim: rgba(110,231,183,0.12);
-  --blue: #60a5fa; --blue-dim: rgba(96,165,250,0.1);
-  --font-display: 'Syne', sans-serif; --font-body: 'DM Sans', sans-serif;
-  --r: 8px; --r2: 14px; --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+  --bg: #09090b;
+  --bg2: #111114;
+  --bg3: #18181c;
+  --surface: #1e1e24;
+  --surface2: #26262e;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f4f4f5;
+  --text2: #a1a1aa;
+  --text3: #71717a;
+  --accent: #6ee7b7;
+  --accent2: #34d399;
+  --accent-dim: rgba(110,231,183,0.12);
+  --font-display: 'Syne', 'DM Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --r: 8px;
+  --r2: 14px;
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
 }
 [data-theme="light"] {
-  --bg: #fafafa; --bg2: #f4f4f5; --bg3: #e4e4e7; --surface: #ffffff;
-  --border: rgba(0,0,0,0.07); --border2: rgba(0,0,0,0.12);
-  --text: #09090b; --text2: #52525b; --text3: #a1a1aa;
-  --accent: #059669; --accent-dim: rgba(5,150,105,0.08);
-  --blue: #2563eb; --blue-dim: rgba(37,99,235,0.08);
+  --bg: #fafafa;
+  --bg2: #f4f4f5;
+  --bg3: #e4e4e7;
+  --surface: #ffffff;
+  --surface2: #f4f4f5;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.12);
+  --text: #09090b;
+  --text2: #52525b;
+  --text3: #a1a1aa;
+  --accent: #059669;
+  --accent2: #047857;
+  --accent-dim: rgba(5,150,105,0.08);
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -38,19 +57,23 @@ body { font-family: var(--font-body); background: var(--bg); color: var(--text);
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* NAV */
 nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 64px; background: rgba(9,9,11,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); transition: background var(--transition); }
 [data-theme="light"] nav { background: rgba(250,250,250,0.85); }
 .nav-logo { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; }
 .nav-logo-img { height: 34px; width: auto; display: block; }
 .nav-logo-mark { width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #09090b; }
 .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
-.nav-links a { color: var(--text2); text-decoration: none; font-size: 14px; padding: 6px 12px; border-radius: var(--r); transition: color var(--transition), background var(--transition); }
+.nav-links a { color: var(--text2); text-decoration: none; font-size: 14px; font-weight: 400; padding: 6px 12px; border-radius: var(--r); transition: color var(--transition), background var(--transition); }
 .nav-links a:hover { color: var(--text); background: var(--surface); }
 .nav-right { display: flex; align-items: center; gap: 12px; }
 .btn-theme { background: var(--surface); border: 1px solid var(--border2); color: var(--text2); cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all var(--transition); }
 .btn-theme:hover { color: var(--text); border-color: var(--accent); }
 .btn-nav { background: var(--accent); color: #09090b; border: none; padding: 8px 18px; border-radius: var(--r); font-family: var(--font-body); font-size: 14px; font-weight: 500; cursor: pointer; transition: all var(--transition); text-decoration: none; }
 .btn-nav:hover { opacity: 0.88; }
+
+/* LEGAL CONTENT */
 .legal-page { max-width: 760px; margin: 0 auto; padding: 120px 40px 80px; }
 .legal-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
 .legal-title { font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); font-weight: 800; letter-spacing: -0.04em; color: var(--text); line-height: 1.1; }
@@ -64,16 +87,8 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; a
 .legal-body a { color: var(--accent); text-decoration: none; }
 .legal-body a:hover { text-decoration: underline; }
 .legal-body strong { color: var(--text); font-weight: 600; }
-.security-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0; }
-.security-pillar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); padding: 24px; }
-.pillar-icon { font-size: 24px; margin-bottom: 12px; }
-.pillar-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
-.pillar-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
-.disclosure-box { background: var(--accent-dim); border: 1px solid rgba(110,231,183,0.2); border-radius: var(--r2); padding: 28px 32px; margin: 32px 0; }
-[data-theme="light"] .disclosure-box { border-color: rgba(5,150,105,0.2); }
-.disclosure-box h3 { color: var(--accent); font-size: 15px; font-weight: 700; margin-bottom: 10px; }
-[data-theme="light"] .disclosure-box h3 { color: #047857; }
-.disclosure-box p { font-size: 14px; color: var(--text2); margin-bottom: 0; }
+
+/* FOOTER */
 footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60px 40px 32px; }
 .footer-inner { max-width: 1200px; margin: 0 auto; }
 .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
@@ -87,6 +102,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60
 .social-links { display: flex; gap: 12px; }
 .social-link { width: 34px; height: 34px; border: 1px solid var(--border); border-radius: var(--r); display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--text3); text-decoration: none; transition: all var(--transition); }
 .social-link:hover { color: var(--text); border-color: var(--border2); }
+
 .btn-hamburger { display: none; background: var(--surface); border: 1px solid var(--border2); color: var(--text); width: 36px; height: 36px; border-radius: var(--r); align-items: center; justify-content: center; cursor: pointer; font-size: 18px; flex-shrink: 0; transition: all var(--transition); }
 .btn-hamburger:hover { border-color: var(--accent); }
 .mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; background: var(--bg2); border-bottom: 1px solid var(--border2); z-index: 99; padding: 16px 20px 24px; flex-direction: column; gap: 4px; }
@@ -103,7 +119,6 @@ footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60
   .legal-page { padding: 100px 20px 60px; }
   .footer-top { grid-template-columns: 1fr 1fr; }
   .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
-  .security-pillars { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .legal-page { padding: 88px 16px 48px; }
@@ -111,21 +126,24 @@ footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60
 }
 </style>
 <style>.nav-logo-img.logo-dark{display:none}.nav-logo-img.logo-light{display:block}[data-theme="dark"] .nav-logo-img.logo-light{display:none}[data-theme="dark"] .nav-logo-img.logo-dark{display:block}</style>
+<style id="legal-extra">
+.legal-body table { display: block; overflow-x: auto; border-collapse: collapse; margin: 8px 0 24px; }
+.legal-body th, .legal-body td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--border2); font-size: 14px; line-height: 1.6; color: var(--text2); min-width: 130px; }
+.legal-body th { color: var(--text); font-weight: 600; }
+</style>
 </head>
 <body>
 
 <nav>
   <a href="/" class="nav-logo">
-    <img src="/assets/logo-light.png?v=6" alt="ReBi AI" class="nav-logo-img logo-light"><img src="/assets/logo-dark.png?v=6" alt="ReBi AI" class="nav-logo-img logo-dark">
+    <img src="/assets/logo-light.png?v=6" alt="ReBi AI" class="nav-logo-img logo-light"><img src="/assets/logo-dark.png?v=6" alt="ReBi AI" class="nav-logo-img logo-dark"><sup class="tm" style="align-self:flex-start;margin:7px 0 0 -14px;font-size:9px;line-height:1;">™</sup>
   </a>
   <ul class="nav-links">
     <li><a href="/#platforms">Platforms</a></li>
     <li><a href="/#solutions">Solutions</a></li>
     <li><a href="/#industries">Industries</a></li>
-    <li><a href="/#cases">Case Studies</a></li>
     <li><a href="/#insights">Insights</a></li>
     <li><a href="/#about">About</a></li>
-    <li><a href="/#careers">Careers</a></li>
     <li><a href="/#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
@@ -138,91 +156,39 @@ footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60
 <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
   <a href="/#platforms">Platforms</a>
   <a href="/#solutions">Solutions</a>
-  <a href="/#industries">Solutions</a>
-  <a href="/#cases">Case Studies</a>
+  <a href="/#industries">Industries</a>
   <a href="/#insights">Insights</a>
   <a href="/#about">About</a>
-  <a href="/#careers">Careers</a>
   <a href="/#contact">Contact</a>
   <a href="/#contact" class="mobile-menu-cta">Schedule Consultation →</a>
 </div>
 
 <div class="legal-page">
-  <div class="legal-eyebrow">Trust &amp; Safety</div>
+  <div class="legal-eyebrow">Legal</div>
   <h1 class="legal-title">Security</h1>
-  <p class="legal-meta">Last updated: June 2025</p>
+  <p class="legal-meta">Last updated: 1 January 2027</p>
   <div class="legal-divider"></div>
-
   <div class="legal-body">
-    <p>Security is foundational to everything we build at ReBi AI. Our enterprise clients entrust us with sensitive data and critical business processes. This page describes our security posture, the controls we apply, and how to report a vulnerability responsibly.</p>
-
-    <h2>Our Security Principles</h2>
-    <div class="security-pillars">
-      <div class="security-pillar">
-        <div class="pillar-icon">🔒</div>
-        <div class="pillar-title">Encryption Everywhere</div>
-        <div class="pillar-desc">All data in transit is encrypted using TLS 1.2 or higher. Sensitive data at rest is encrypted using AES-256.</div>
-      </div>
-      <div class="security-pillar">
-        <div class="pillar-icon">🛡️</div>
-        <div class="pillar-title">Least Privilege Access</div>
-        <div class="pillar-desc">Role-based access controls (RBAC) are enforced across all platforms. Access is granted on a need-to-know basis and reviewed regularly.</div>
-      </div>
-      <div class="security-pillar">
-        <div class="pillar-icon">📋</div>
-        <div class="pillar-title">Data Protection by Design</div>
-        <div class="pillar-desc">Privacy and data-protection controls are built into our platform and delivery practices, following widely recognised security principles and industry best practices.</div>
-      </div>
-      <div class="security-pillar">
-        <div class="pillar-icon">🔍</div>
-        <div class="pillar-title">Continuous Monitoring</div>
-        <div class="pillar-desc">We operate 24/7 threat monitoring, anomaly detection, and automated alerting across our infrastructure and client deployments.</div>
-      </div>
-    </div>
-
-    <h2>Platform Security Controls</h2>
-    <p>Security is built into every layer of the ReBi AI platform stack:</p>
-    <ul>
-      <li><strong>Authentication</strong> — Multi-factor authentication (MFA) enforced for all platform access. Support for SAML 2.0 and OpenID Connect (OIDC) for enterprise SSO integration.</li>
-      <li><strong>Authorisation</strong> — Fine-grained RBAC with attribute-based policy enforcement. Audit logs capture all access and data operations.</li>
-      <li><strong>PII Protection</strong> — The ReBi AI Gateway includes automated PII detection and redaction before data reaches any LLM endpoint.</li>
-      <li><strong>Data Isolation</strong> — Multi-tenant deployments enforce strict logical data isolation. Dedicated single-tenant deployments are available for clients with heightened requirements.</li>
-      <li><strong>Audit Trails</strong> — Immutable, tamper-evident audit logs for all platform actions, retainable for client-defined periods.</li>
-      <li><strong>Penetration Testing</strong> — We conduct regular third-party penetration tests and share executive summaries with enterprise clients under NDA upon request.</li>
-      <li><strong>Vulnerability Management</strong> — Dependencies are continuously scanned for CVEs. Critical patches are applied within 24 hours of release.</li>
-      <li><strong>Incident Response</strong> — A documented incident response plan covers detection, containment, eradication, recovery, and post-incident review. Enterprise clients are notified of any security incident affecting their data within 72 hours.</li>
-    </ul>
-
-    <h2>Infrastructure Security</h2>
-    <p>ReBi AI's infrastructure runs on leading cloud providers (AWS, Azure, GCP) and benefits from their underlying physical and network security certifications. We apply additional controls including:</p>
-    <ul>
-      <li>Network segmentation and private VPC configurations</li>
-      <li>Web Application Firewall (WAF) and DDoS mitigation at the edge</li>
-      <li>Infrastructure-as-code with automated security policy enforcement</li>
-      <li>Secrets management via dedicated vaulting solutions (no hardcoded credentials)</li>
-      <li>Immutable infrastructure patterns to minimise persistent attack surface</li>
-    </ul>
-
-    <h2>Employee Security</h2>
-    <ul>
-      <li>Background checks conducted for all employees with access to client data</li>
-      <li>Mandatory security awareness training upon onboarding and annually thereafter</li>
-      <li>Endpoint security (MDM, disk encryption, EDR) on all company devices</li>
-      <li>Strict clean-desk and data-handling policies</li>
-    </ul>
-
-    <div class="disclosure-box">
-      <h3>Responsible Disclosure</h3>
-      <p>If you believe you have discovered a security vulnerability in our website or platforms, we encourage responsible disclosure. Please email a description of the issue — including steps to reproduce, potential impact, and any supporting evidence — to <a href="mailto:business@rebiai.tech">business@rebiai.tech</a> with the subject line "Security Disclosure." We will acknowledge your report within 2 business days, investigate promptly, and keep you informed of our findings. We ask that you do not publicly disclose the issue until we have had a reasonable opportunity to remediate it.</p>
-    </div>
-
-    <h2>Requesting a Security Review</h2>
-    <p>Enterprise clients and prospects conducting vendor security assessments may request our security documentation package — including our completed security questionnaire and, where available, third-party assessment summaries — by contacting <a href="mailto:business@rebiai.tech">business@rebiai.tech</a>. Documentation is shared under NDA.</p>
-
-    <h2>Contact</h2>
-    <p>For security enquiries, responsible disclosure, or compliance documentation requests:</p>
-    <p><strong>ReBi AI — Security Team</strong><br>
-    Email: <a href="mailto:business@rebiai.tech">business@rebiai.tech</a></p>
+<p>This page describes how REBI AI PRIVATE LIMITED (the "Company", "we", "us") protects the ReBi AI™ platform on which AstroLifeGPS™ runs, and how to report a security problem. No system is completely secure.</p>
+<h2>1. How we protect the platform</h2>
+<ul>
+<li><strong>Encryption.</strong> Data is encrypted in transit and at rest. AstroLifeGPS™ birth details have an additional layer of encryption.</li>
+<li><strong>Access.</strong> Staff access is controlled and limited to people who need it for their work.</li>
+<li><strong>Sign-in protection.</strong> Repeated sign-in and code requests are limited. Sessions expire, and users can end them from any device.</li>
+<li><strong>Network protection.</strong> A firewall blocks known attacks and excessive requests.</li>
+<li><strong>Secrets.</strong> Passwords and keys used by our systems are kept in a dedicated secrets service.</li>
+<li><strong>Software checks.</strong> Our code and the software libraries it uses are scanned for known security problems.</li>
+<li><strong>Monitoring.</strong> We monitor our systems to find and fix problems.</li>
+<li><strong>Hosting.</strong> The platform is hosted on Google Cloud, with its database on Amazon Web Services, both in India (Mumbai).</li>
+</ul>
+<p>Security commitments to business clients are set out in the written agreement with each client.</p>
+<h2>2. Reporting a security problem</h2>
+<p>If you find a security problem in this Site, the platform or AstroLifeGPS™, write to <a href="mailto:business@rebiai.tech">business@rebiai.tech</a> with the subject "Security Disclosure". Tell us what you found, how to repeat it and what it could affect.</p>
+<p>Please do not open, change or delete other people's data, disrupt the service, or make the problem public before we have had a reasonable time to fix it. We will confirm that we have received your report within 2 business days.</p>
+<h2>3. If a breach happens</h2>
+<p>We will investigate, limit the harm, and notify affected people, clients and the authorities as the law and our agreements require.</p>
+<h2>4. Contact</h2>
+<p>REBI AI PRIVATE LIMITED, 4738 Upper Ground Floor, IP Extension Sector-49, Faridabad NIT, Faridabad, Haryana 121001, India. Email: <a href="mailto:business@rebiai.tech">business@rebiai.tech</a>.</p>
   </div>
 </div>
 
@@ -231,7 +197,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="nav-logo" style="font-size: 20px;">
-          <img src="/assets/logo-light.png?v=6" alt="ReBi AI" class="nav-logo-img logo-light"><img src="/assets/logo-dark.png?v=6" alt="ReBi AI" class="nav-logo-img logo-dark">
+          <img src="/assets/logo-light.png?v=6" alt="ReBi AI" class="nav-logo-img logo-light"><img src="/assets/logo-dark.png?v=6" alt="ReBi AI" class="nav-logo-img logo-dark"><sup class="tm" style="align-self:flex-start;margin:7px 0 0 -14px;font-size:9px;line-height:1;">™</sup>
         </a>
         <p>Reimagining Business Intelligence through AI. Enterprise-grade AI transformation for the organizations shaping the next decade.</p>
       </div>
@@ -260,23 +226,23 @@ footer { border-top: 1px solid var(--border); background: var(--bg); padding: 60
         <ul class="footer-links">
           <li><a href="/#about">About</a></li>
           <li><a href="/#insights">Insights</a></li>
-          <li><a href="/#cases">Case Studies</a></li>
-          <li><a href="/#careers">Careers</a></li>
           <li><a href="/#contact">Contact</a></li>
         </ul>
       </div>
       <div>
         <div class="footer-col-title">Legal</div>
         <ul class="footer-links">
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/terms-of-service">Terms of Service</a></li>
-          <li><a href="/cookie-policy">Cookie Policy</a></li>
-          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/platform-data-notice/">Platform Data Notice</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/grievance-officer/">Grievance Officer</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-copy">© 2026 ReBi AI. All rights reserved.</div>
+      <div class="footer-copy">© 2026 REBI AI PRIVATE LIMITED. All rights reserved.</div>
       <div class="social-links">
         <a href="#" class="social-link">in</a>
         <a href="#" class="social-link">𝕏</a>
